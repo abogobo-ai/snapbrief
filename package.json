@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "firebase": "^12.6.0"
+  },
+  "description": "SnapBrief \u2014 hybrid AI reading assistant: Gemini Nano on-device first, Gemini in the cloud via Firebase AI Logic as fallback.",
+  "devDependencies": {
+    "vite": "^7.2.4"
+  },
+  "name": "snapbrief-hybrid",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

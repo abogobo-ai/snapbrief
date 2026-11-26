@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnapBrief — Hybrid AI Reading Assistant</title>
+    <meta
+      name="description"
+      content="SnapBrief summarizes and rewrites text with Gemini Nano on your device first, and Gemini in the cloud via Firebase AI Logic when needed."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">◐</span>
+        <div>
+          <h1>SnapBrief</h1>
+          <p class="tagline">Hybrid AI reading assistant — on-device first, cloud when it counts.</p>
+        </div>
+      </div>
+      <div class="status-pills" aria-live="polite">
+        <span id="pill-device" class="pill pill-unknown">On-device: checking…</span>
+        <span id="pill-cloud" class="pill pill-unknown">Cloud: checking…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel input-panel">
+        <label for="input-text"><strong>Your text</strong></label>
+        <textarea
+          id="input-text"
+          rows="12"
+          placeholder="Paste an article, email, report, or notes here…"
+        ></textarea>
+        <div class="row">
+          <input id="input-url" type="url" placeholder="…or paste a URL to fetch (optional)" />
+          <button id="btn-fetch" class="btn btn-ghost" type="button">Fetch</button>
+        </div>
+        <div class="row">
+          <input id="input-question" type="text" placeholder="Question for the Ask task (optional)" />
+        </div>
+        <div class="tasks" role="group" aria-label="Tasks">
+          <button class="btn btn-primary" data-task="summarize" type="button">Summarize</button>
+          <button class="btn" data-task="keypoints" type="button">Key points</button>
+          <button class="btn" data-task="rewriteFormal" type="button">Rewrite · formal</button>
+          <button class="btn" data-task="rewriteFriendly" type="button">Rewrite · friendly</button>
+          <button class="btn" data-task="ask" type="button">Ask</button>
+        </div>
+        <p class="hint">
+          Every task tries <strong>Gemini Nano on this device</strong> first (private, offline, free).
+          If the model is not available here, SnapBrief falls back to <strong>Gemini in the cloud via
+          Firebase AI Logic</strong> automatically — you never pick a server.
+        </p>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="output-head">
+          <strong>Result</strong>
+          <span id="engine-badge" class="badge badge-idle">idle</span>
+          <span id="latency" class="latency"></span>
+        </div>
+        <div id="output" class="output">
+          <p class="placeholder">Your answer will appear here, with a badge showing exactly which engine produced it.</p>
+        </div>
+        <p id="engine-detail" class="engine-detail"></p>
+      </section>
+
+      <aside class="panel history-panel">
+        <div class="output-head">
+          <strong>History</strong>
+          <span id="history-source" class="badge badge-idle">local</span>
+        </div>
+        <ul id="history-list" class="history-list">
+          <li class="placeholder">Nothing yet — run your first task.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Built for #BuildHybridAI · Firebase AI Logic · Gemini Nano (Chrome Prompt API) ·
+        Firestore history · Anonymous Auth · App Check
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

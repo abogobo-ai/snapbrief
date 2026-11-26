@@ -1,0 +1,1 @@
+{"firestore":{"indexes":"firestore.indexes.json","rules":"firestore.rules"},"hosting":{"headers":[{"headers":[{"key":"Cross-Origin-Opener-Policy","value":"same-origin-allow-popups"},{"key":"Cross-Origin-Embedder-Policy","value":"require-corp"}],"source":"**"}],"public":"dist","rewrites":[{"destination":"/index.html","source":"**"}]}}
