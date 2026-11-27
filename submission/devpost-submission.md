@@ -1,8 +1,9 @@
 # SnapBrief — Devpost Submission Text (#BuildHybridAI)
 
 <!-- Draft prepared 27 Nov 2026. Fields map to the Devpost project form.
-     Live URL + repo URL lines are marked TODO-LIVE and must be finalized
-     after the Hosting deploy. -->
+     Repo URL is final. The live-app line stays TODO-LIVE until the
+     Firebase Hosting deploy runs (CLI on the build VM is not logged in;
+     one interactive `firebase login` unblocks it). -->
 
 ## Project name
 
@@ -98,6 +99,8 @@ rules, so your briefs follow you without any sign-up friction.
 
 ## Links
 
-- **Live app:** TODO-LIVE (Firebase Hosting URL after deploy)
-- **Public repo:** TODO-LIVE (GitHub URL after push)
+- **Live app:** TODO-LIVE (Firebase Hosting URL — pending one interactive
+  `firebase login` on the build machine, then
+  `npx firebase-tools deploy --only hosting,firestore:rules`)
+- **Public repo:** https://github.com/abogobo-ai/snapbrief
 - **Demo video:** TODO (recorded separately, < 3 min)
